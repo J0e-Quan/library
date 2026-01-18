@@ -19,3 +19,7 @@ Live demo link: https://j0e-quan.github.io/library/
  ![Picture showing library with no books added](./readme-assets/library-empty.jpeg)
  ![Picture showing library with some books added](./readme-assets/library-preview1.jpeg)
  ![Another picture showing library with some books added, this time the books cannot all be seen fully in the viewport](./readme-assets/library-preview2.jpeg)
+
+ ## Getting started:
+1. clone this repo in your desired folder: `git clone https://github.com/J0e-Quan/library.git`
+2. open index.html in your browser to run the code
