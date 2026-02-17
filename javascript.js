@@ -138,7 +138,7 @@ function showError(inputNum) {
     }
 }
 
-function removeError() {
+function hideError() {
     errorBox.classList.add('hidden')
 }
 
@@ -146,7 +146,7 @@ function removeError() {
 let contentArea = document.querySelector(".content")
 let errorBox = document.querySelector(".error-box")
 updatePlaceholderText() 
-removeError()
+hideError()
 let addBookBtn = document.querySelector(".new-book-submit")
 addBookBtn.addEventListener('click', () =>{
     let title = document.querySelector("#title")
@@ -166,8 +166,9 @@ addBookBtn.addEventListener('click', () =>{
             break
         }
     }
+    //isValid is incremented with each successful validation, if it >= 4 (number of validated inputs), book is added
     if (isValid >= 4) {
-        removeError()
+        hideError()
         addBook(title.value, author.value, pages.value, read.checked, colour.value)
         form.reset()
     }
