@@ -118,8 +118,20 @@ function validateInput(input) {
     }
 }
 
+function showError(inputNum) {
+    switch (inputNum) {
+        case 1:
+            //code here
+    }
+}
+
+function removeError() {
+    errorBox.textContent = ''
+}
+
 
 let contentArea = document.querySelector(".content")
+let errorBox = document.querySelector(".error-box")
 updatePlaceholderText() 
 let addBookBtn = document.querySelector(".new-book-submit")
 addBookBtn.addEventListener('click', () =>{
@@ -129,7 +141,18 @@ addBookBtn.addEventListener('click', () =>{
     let read = document.querySelector("#read")
     let colour = document.querySelector("input[name=colour]:checked")
     let form = document.querySelector("form")
-    if (title.value !== "" && author.value !== "" && pages.value !== "" && read.value !== "" && colour.value !== "") {
+    let isValid = 0
+    for (i = 1; i < 7; i++) {
+        let targetClass = 'input' + i
+        let targetInput = document.querySelector('.'+targetClass)
+        if (validateInput(targetInput)) {
+            isValid++
+        } else {
+            showError(i)
+        }
+    }
+    if (isValid >= 5) {
+        removeError()
         addBook(title.value, author.value, pages.value, read.checked, colour.value)
     }
     form.reset()
