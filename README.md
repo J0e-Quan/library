@@ -7,13 +7,14 @@ Live demo link: https://j0e-quan.github.io/library/
  - HTML for basic page layout
  - CSS for styling elements and use of web fonts (Inter for headings, Urbanist for body text)
  - CSS Grid and Flexbox for arranging elements
- - JavaScript for handling logic of adding books, editing read status and deleting books
+ - JavaScript for handling logic of adding books, editing read status, deleting books and form validation
  - Git for version control
 
  ## Key features:
  - Books can be added by filling up the form in the sidebar
  - Books can be deleted, and their read status can be toggled
  - Books automatically arrange themselves in the content (right) area
+ - Input form is automatically validated by JavaScript, providing information what needs to be filled in
 
  ## Gallery:
  ![Picture showing library with no books added](./readme-assets/library-empty.jpeg)
