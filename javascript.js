@@ -127,19 +127,14 @@ function validateInput(input) {
 function showError(inputNum) {
     errorBox.classList.remove('hidden')
     errorBox.textContent = ''
-    switch (inputNum) {
-        case 1:
-            errorBox.textContent = "Please provide the book's title!"
-            break;
-        case 2:
-            errorBox.textContent = "Please provide the author's name!"
-            break;
-        case 3:
-            errorBox.textContent = "Please specifiy number of pages of the book!"
-            break;
-        case 4:
-            errorBox.textContent = "Please choose a colour for the book!"
-            break;
+    if (inputNum === 1) {
+        errorBox.textContent = "Please provide the book's title!"
+    } else if (inputNum === 2) {
+        errorBox.textContent = "Please provide the author's name!"
+    } else if (inputNum === 3) {
+        errorBox.textContent = "Please specifiy number of pages of the book!"
+    } else if (inputNum === 4) {
+        errorBox.textContent = "Please choose a colour for the book!"
     }
 }
 
@@ -164,21 +159,18 @@ addBookBtn.addEventListener('click', () =>{
     for (i = 1; i < 5; i++) {
         let targetClass = 'input' + i
         let targetInput = document.querySelector('.'+targetClass)
-        console.log('targetInput: '+targetInput)
         if (validateInput(targetInput)) {
             isValid++
-            console.log('valid!')
         } else {
-            console.log('invalid!!!')
             showError(i)
+            break
         }
-        console.log(isValid)
     }
     if (isValid >= 4) {
         removeError()
         addBook(title.value, author.value, pages.value, read.checked, colour.value)
+        form.reset()
     }
-    form.reset()
 })
 
 contentArea.addEventListener('click', (event) => {
