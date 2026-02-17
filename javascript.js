@@ -109,8 +109,14 @@ function displayBook() {
 }
 
 function validateInput(input) {
-    if (input === 'title' || input === 'author' || input === 'pages') {
-        if (input.value.length >= 0) {
+    if (input.type === 'text' || input.type === 'number') {
+        if (input.value.length > 0) {
+            return true
+        } else {
+            return false
+        }
+    } else if (input.type === 'fieldset') {
+        if (input.querySelector('input[type="radio"]:checked')) {
             return true
         } else {
             return false
@@ -119,20 +125,30 @@ function validateInput(input) {
 }
 
 function showError(inputNum) {
+    errorBox.classList.remove('hidden')
+    console.log('inputNum: '+inputNum)
+    errorBox.textContent = ''
     switch (inputNum) {
         case 1:
-            //code here
+            errorBox.textContent = "Please provide the book's title!"
+        case 2:
+            errorBox.textContent = "Please provide the author's name!"
+        case 3:
+            errorBox.textContent = "Please specifiy number of pages of the book!"
+        case 4:
+            errorBox.textContent = "Please choose a colour for the book!"
     }
 }
 
 function removeError() {
-    errorBox.textContent = ''
+    errorBox.classList.add('hidden')
 }
 
 
 let contentArea = document.querySelector(".content")
 let errorBox = document.querySelector(".error-box")
 updatePlaceholderText() 
+removeError()
 let addBookBtn = document.querySelector(".new-book-submit")
 addBookBtn.addEventListener('click', () =>{
     let title = document.querySelector("#title")
@@ -142,16 +158,20 @@ addBookBtn.addEventListener('click', () =>{
     let colour = document.querySelector("input[name=colour]:checked")
     let form = document.querySelector("form")
     let isValid = 0
-    for (i = 1; i < 7; i++) {
+    for (i = 1; i < 5; i++) {
         let targetClass = 'input' + i
         let targetInput = document.querySelector('.'+targetClass)
+        console.log('targetInput: '+targetInput)
         if (validateInput(targetInput)) {
             isValid++
+            console.log('valid!')
         } else {
+            console.log('invalid!!!')
             showError(i)
         }
+        console.log(isValid)
     }
-    if (isValid >= 5) {
+    if (isValid >= 4) {
         removeError()
         addBook(title.value, author.value, pages.value, read.checked, colour.value)
     }
