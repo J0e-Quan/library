@@ -126,17 +126,20 @@ function validateInput(input) {
 
 function showError(inputNum) {
     errorBox.classList.remove('hidden')
-    console.log('inputNum: '+inputNum)
     errorBox.textContent = ''
     switch (inputNum) {
         case 1:
             errorBox.textContent = "Please provide the book's title!"
+            break;
         case 2:
             errorBox.textContent = "Please provide the author's name!"
+            break;
         case 3:
             errorBox.textContent = "Please specifiy number of pages of the book!"
+            break;
         case 4:
             errorBox.textContent = "Please choose a colour for the book!"
+            break;
     }
 }
 
