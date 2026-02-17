@@ -108,7 +108,15 @@ function displayBook() {
     form.reset()
 }
 
-
+function validateInput(input) {
+    if (input === 'title' || input === 'author' || input === 'pages') {
+        if (input.value.length >= 0) {
+            return true
+        } else {
+            return false
+        }
+    }
+}
 
 
 let contentArea = document.querySelector(".content")
